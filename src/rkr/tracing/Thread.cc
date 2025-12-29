@@ -137,8 +137,8 @@ fs::path Thread::getPath(at_fd fd) const noexcept {
   return "<no path>";
 }
 
-bool path_starts_with(fs::path p, fs::path prefix) {
-  return std::equal(prefix.begin(), prefix.end(), p.begin());
+bool path_starts_with(const fs::path& p, const fs::path& prefix) {
+  return std::equal(p.begin(), p.end(), prefix.begin(), prefix.end());
 }
 
 Ref::ID Thread::makePathRef(Build& build,
